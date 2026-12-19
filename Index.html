@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f5f7">
+  <title>LAZER</title>
+  <meta name="description" content="LAZER — независимая студия игр: витрина проектов, новости, обновления и багрепорты.">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="preload" href="assets/fonts/PTSans-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/fonts/PTSans-Bold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="style/style.css">
+  <link rel="stylesheet" href="style/site.css">
+</head>
+<body>
+
+  <!-- ================= ШАПКА ================= -->
+  <header class="site-header" id="siteHeader">
+    <div class="site-header__inner">
+      <a class="brand" href="#/" aria-label="LAZER — на главную">
+        <img class="brand__logo" src="assets/logo.svg" alt="LAZER" width="527" height="299">
+      </a>
+
+      <div class="tabs tabs--light tabs--nav site-header__nav" data-tabs role="tablist" aria-label="Разделы сайта">
+        <span class="tabs__thumb" aria-hidden="true"></span>
+        <button class="tabs__tab is-active" type="button" role="tab" id="tab-home" aria-controls="page-home" aria-selected="true">Главная</button>
+        <button class="tabs__tab" type="button" role="tab" id="tab-games" aria-controls="page-games" aria-selected="false" tabindex="-1">Игры</button>
+        <button class="tabs__tab" type="button" role="tab" id="tab-about" aria-controls="page-about" aria-selected="false" tabindex="-1">О нас</button>
+        <button class="tabs__tab" type="button" role="tab" id="tab-bug" aria-controls="page-bug" aria-selected="false" tabindex="-1">Багрепорт</button>
+      </div>
+
+      <div class="search-slot">
+        <form class="search search--fab search--site" role="search" novalidate aria-label="Поиск по играм">
+          <div class="search__bar">
+            <svg class="search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+            <input class="search__input" type="search" name="q" placeholder="Поиск игр" aria-label="Поиск игр" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+            <button class="search__clear" type="button" aria-label="Очистить" tabindex="-1">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+            </button>
+          </div>
+          <div class="search-panel" aria-hidden="true">
+            <p class="search-panel__label">Игры</p>
+            <ul class="search-panel__list"></ul>
+            <p class="search-panel__empty" hidden>Ничего не нашлось</p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ================= ГЛАВНАЯ ================= -->
+    <section class="page is-active" id="page-home" role="tabpanel" aria-labelledby="tab-home">
+
+      <!-- БАННЕР: только фото, кнопка и переключатель -->
+      <div class="banner" id="banner" aria-roledescription="карусель" aria-label="Баннеры">
+        <div class="banner__slides">
+
+          <article class="banner__slide is-active" data-href="#/about">
+            <picture class="banner__pic">
+              <source media="(max-width: 760px)" srcset="Database/Baners/Nmo.png">
+              <img class="banner__img" src="Database/Baners/Npc.png" alt="Новый сайт LAZER — новые возможности, удобный интерфейс" width="1120" height="520" draggable="false" decoding="async">
+            </picture>
+          </article>
+
+        </div>
+
+        <div class="banner__shade" aria-hidden="true"></div>
+
+        <div class="banner__bar">
+          <a class="btn btn--accent banner__cta" href="#/about">Подробнее</a>
+          <div class="banner__controls">
+            <button class="btn btn--glass btn--icon btn--sm" type="button" data-prev aria-label="Предыдущий баннер" data-grow="10" data-drag="5">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+            </button>
+            <div class="banner__dots" role="group" aria-label="Выбор баннера">
+              <button class="banner__dot is-active" type="button" aria-label="Баннер 1" aria-current="true"></button>
+              <button class="banner__dot" type="button" aria-label="Баннер 2" aria-current="false"></button>
+            </div>
+            <button class="btn btn--glass btn--icon btn--sm" type="button" data-next aria-label="Следующий баннер" data-grow="10" data-drag="5">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ТОП 5: обложки с кнопкой -->
+      <section class="top" aria-labelledby="topTitle">
+        <h2 class="top__title" id="topTitle">Топ наших игр</h2>
+        <ol class="tiles" id="topList"></ol>
+      </section>
+
+    </section>
+
+    <!-- ================= ИГРЫ ================= -->
+    <section class="page" id="page-games" role="tabpanel" aria-labelledby="tab-games" aria-hidden="true" inert>
+      <div class="page__wrap">
+        <h1 class="page__title">Игры</h1>
+        <div class="catalog" id="gamesGrid"></div>
+      </div>
+    </section>
+
+    <!-- ================= СТРАНИЦА ИГРЫ ================= -->
+    <section class="page" id="page-game" role="tabpanel" aria-labelledby="tab-games" aria-hidden="true" inert>
+      <div class="game-hero" id="gameHero">
+        <picture class="game-hero__pic">
+          <source id="gameHeroSource" media="(max-width: 760px)" srcset="">
+          <img class="game-hero__img" id="gameHeroImg" src="" alt="" width="1120" height="350" draggable="false" decoding="async">
+        </picture>
+        <div class="game-hero__shade" id="gameHeroShade" aria-hidden="true" hidden></div>
+        <h1 class="game-hero__title" id="gameHeroTitle" hidden></h1>
+
+        <!-- кнопка «Скачать»: вырастает в окно выбора системы -->
+        <div class="dl" id="gameDownload">
+          <div class="dl__body" id="dlBody">
+            <button class="dl__label" id="dlLabel" type="button" aria-expanded="false" aria-controls="dlWindow">Скачать</button>
+            <div class="dl__window" id="dlWindow" role="dialog" aria-label="Скачать игру" inert>
+              <div class="dl__list">
+                <a class="dl__os" data-os="windows" href="#" hidden><span class="dl__os-name">Windows</span><span class="dl__os-meta"><span class="dl__os-ver" hidden></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4M5 19h14"/></svg></span></a>
+                <a class="dl__os" data-os="macos" href="#" hidden><span class="dl__os-name">macOS</span><span class="dl__os-meta"><span class="dl__os-ver" hidden></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4M5 19h14"/></svg></span></a>
+                <a class="dl__os" data-os="linux" href="#" hidden><span class="dl__os-name">Linux</span><span class="dl__os-meta"><span class="dl__os-ver" hidden></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4M5 19h14"/></svg></span></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="game-body">
+        <div class="tabs tabs--light game-tabs" id="gameTabs" data-tabs role="tablist" aria-label="Об игре">
+          <span class="tabs__thumb" aria-hidden="true"></span>
+          <button class="tabs__tab is-active" type="button" role="tab" id="gtab-info" aria-controls="gpanel-info" aria-selected="true">Информация</button>
+          <button class="tabs__tab" type="button" role="tab" id="gtab-photo" aria-controls="gpanel-photo" aria-selected="false" tabindex="-1">Фото</button>
+          <button class="tabs__tab" type="button" role="tab" id="gtab-vers" aria-controls="gpanel-vers" aria-selected="false" tabindex="-1">Версии</button>
+        </div>
+
+        <div class="game-panel is-active" id="gpanel-info" role="tabpanel" aria-labelledby="gtab-info">
+          <div class="prose" id="gameInfo"></div>
+        </div>
+
+        <div class="game-panel" id="gpanel-photo" role="tabpanel" aria-labelledby="gtab-photo" aria-hidden="true" inert>
+          <div class="game-photos" id="gamePhotos"></div>
+        </div>
+
+        <div class="game-panel" id="gpanel-vers" role="tabpanel" aria-labelledby="gtab-vers" aria-hidden="true" inert>
+          <div class="game-versions" id="gameVersions"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= О НАС ================= -->
+    <section class="page" id="page-about" role="tabpanel" aria-labelledby="tab-about" aria-hidden="true" inert>
+      <div class="page__wrap page__wrap--text">
+        <h1 class="page__title">О нас</h1>
+        <div class="prose">
+          <p>LAZER — независимая студия из четырёх человек. Мы делаем небольшие игры, в которые сами хотим играть вечером: спокойные, аккуратные и без бесконечных сезонов.</p>
+          <p>Каждую игру сначала проходим сами и выпускаем только то, во что готовы играть в выходные. Багрепорты и письма читаем каждый день — многие механики появились именно из ваших идей.</p>
+          <p>Лучше перенести дату, чем выпустить игру, за которую неловко, поэтому у нас так много «Скоро».</p>
+          <p class="prose__contact">Написать нам: <a href="mailto:hello@lazer.games">hello@lazer.games</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= БАГРЕПОРТ ================= -->
+    <section class="page" id="page-bug" role="tabpanel" aria-labelledby="tab-bug" aria-hidden="true" inert>
+      <div class="page__wrap page__wrap--narrow">
+        <h1 class="page__title">Багрепорт</h1>
+        <p class="page__lead">Нашли баг, вылет или странный баланс? Опишите, что случилось, — мы всё читаем.</p>
+
+        <form class="bug-form" id="bugForm" novalidate>
+          <div class="field">
+            <label for="bugGame">Игра</label>
+            <div class="select-wrap">
+              <select id="bugGame" name="game" required>
+                <option value="">Выберите игру</option>
+              </select>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </div>
+            <p class="field__error" data-error-for="bugGame" hidden>Выберите игру из списка</p>
+          </div>
+
+          <fieldset class="field">
+            <legend>Тип проблемы</legend>
+            <div class="bug-types">
+              <label class="pill-radio"><input type="radio" name="type" value="Баг" checked><span>Баг</span></label>
+              <label class="pill-radio"><input type="radio" name="type" value="Вылет"><span>Вылет</span></label>
+              <label class="pill-radio"><input type="radio" name="type" value="Баланс"><span>Баланс</span></label>
+              <label class="pill-radio"><input type="radio" name="type" value="Другое"><span>Другое</span></label>
+            </div>
+          </fieldset>
+
+          <div class="field">
+            <label for="bugText">Что случилось</label>
+            <textarea id="bugText" name="text" rows="5" placeholder="Опишите, что произошло и как это повторить" required></textarea>
+            <p class="field__error" data-error-for="bugText" hidden>Расскажите чуть подробнее — хотя бы 10 символов</p>
+          </div>
+
+          <div class="field">
+            <label for="bugContact">Контакт <span>необязательно</span></label>
+            <input id="bugContact" name="contact" type="text" placeholder="Email или ник в Telegram" autocomplete="off">
+          </div>
+
+          <div class="bug-form__foot">
+            <button class="btn btn--accent" type="submit">Отправить отчёт</button>
+            <p class="bug-form__note">Демо-форма: отчёт сохраняется только в вашем браузере (localStorage) и никуда не отправляется.</p>
+          </div>
+        </form>
+
+        <div class="bug-done" id="bugDone" hidden>
+          <span class="bug-done__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          </span>
+          <h3>Спасибо! Отчёт сохранён</h3>
+          <p>Мы получили описание проблемы. В настоящей версии сайта здесь была бы отправка на сервер, а пока отчёт лежит в localStorage вашего браузера.</p>
+          <button class="btn btn--glass" type="button" id="bugAgain">Отправить ещё один</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= НИЖНЯЯ ПАНЕЛЬ ================= -->
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <div class="site-footer__brand">
+          <a class="brand" href="#/" aria-label="LAZER — на главную">
+            <img class="brand__logo brand__logo--footer" src="assets/logo.svg" alt="LAZER" width="527" height="299">
+          </a>
+          <p>Независимая студия игр. Выставляем свои проекты, делимся обновлениями и собираем багрепорты.</p>
+        </div>
+
+        <nav class="site-footer__col" aria-label="Разделы сайта">
+          <h4>Разделы</h4>
+          <a href="#/">Главная</a>
+          <a href="#/games">Игры</a>
+          <a href="#/about">О нас</a>
+          <a href="#/bugreport">Багрепорт</a>
+        </nav>
+
+        <div class="site-footer__col">
+          <h4>Связь</h4>
+          <a href="mailto:hello@lazer.games">hello@lazer.games</a>
+          <span>Telegram · @lazergames</span>
+          <span>Discord · lazer.games</span>
+        </div>
+      </div>
+
+      <div class="site-footer__bottom">
+        <span>© 2026 LAZER Studio</span>
+        <span>Фото: Unsplash</span>
+      </div>
+    </footer>
+
+  </main>
+
+  <script src="jscode/spring.js"></script>
+  <script src="jscode/buttons.js"></script>
+  <script src="jscode/tabs.js"></script>
+  <script src="jscode/util.js"></script>
+  <script src="jscode/data.js"></script>
+  <script src="jscode/banner.js"></script>
+  <script src="jscode/catalog.js"></script>
+  <script src="jscode/site-search.js"></script>
+  <script src="jscode/download.js"></script>
+  <script src="jscode/game-page.js"></script>
+  <script src="jscode/bugreport.js"></script>
+  <script src="jscode/router.js"></script>
+  <script src="jscode/site.js"></script>
+</body>
+</html>

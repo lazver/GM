@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0a0f24">
+  <title>Aster — кнопки и поиск</title>
+  <link rel="stylesheet" href="style/style.css">
+</head>
+<body>
+
+  <header class="nav" id="nav">
+    <div class="nav__inner">
+      <a class="brand" href="#top" aria-label="Aster — наверх">
+        <svg class="brand__mark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.8c.7 5.6 4.6 9.5 10.2 10.2-5.6.7-9.5 4.6-10.2 10.2C11.3 16.6 7.4 12.7 1.8 12 7.4 11.3 11.3 7.4 12 1.8Z"/></svg>
+        <span>Aster</span>
+      </a>
+      <nav class="nav__links" aria-label="Разделы страницы">
+        <a href="#buttons">Кнопки</a>
+        <a href="#search">Поиск</a>
+        <a href="#tabs">Табы</a>
+        <a href="#gallery">Галерея</a>
+      </nav>
+      <button class="btn btn--accent btn--icon btn--sm js-search-jump" type="button" data-grow="10" data-drag="5" aria-label="Перейти к поиску">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="wallpaper" aria-hidden="true"></div>
+      <div class="hero__content">
+        <p class="eyebrow">Дизайн-система · тест</p>
+        <h1>Кнопки, которые<br>чувствуют касание.</h1>
+        <p class="hero__lead">Акцент, белое стекло с блюром и иконки. Плюс поиск, который выглядит как кнопка, — но в нём можно писать.</p>
+        <div class="hero__actions">
+          <a class="btn btn--accent" href="#search">Попробовать</a>
+          <a class="btn btn--glass" href="#buttons">Подробнее</a>
+        </div>
+        <div class="hero__icons">
+          <button class="btn btn--accent btn--icon js-toggle" type="button" data-grow="14" data-drag="7" aria-pressed="false" aria-label="Нравится">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5 4.9 13.6a4.6 4.6 0 0 1 0-6.6 4.8 4.8 0 0 1 6.7 0l.4.4.4-.4a4.8 4.8 0 0 1 6.7 0 4.6 4.6 0 0 1 0 6.6L12 20.5Z"/></svg>
+          </button>
+          <button class="btn btn--accent btn--icon" type="button" data-grow="14" data-drag="7" aria-label="Далее">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+          <button class="btn btn--glass btn--icon" type="button" data-grow="14" data-drag="7" aria-label="Поделиться">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M6 11.5V20h12v-8.5"/></svg>
+          </button>
+          <button class="btn btn--glass btn--icon js-toggle" type="button" data-grow="14" data-drag="7" aria-pressed="false" aria-label="В закладки">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 4.5h11v15L12 15.5l-5.5 4v-15Z"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- КНОПКИ -->
+    <section class="section" id="buttons">
+      <div class="section__head reveal">
+        <p class="section__num">01 — Кнопки</p>
+        <h2>Четыре вида. Одна физика.</h2>
+        <p>Нажмите и потяните любую кнопку: она растёт под пальцем, свет идёт за курсором, а пружина мягко возвращает её на место.</p>
+      </div>
+
+      <div class="cards">
+
+        <article class="card reveal">
+          <div class="card__stage card__stage--plain">
+            <button class="btn btn--accent" type="button">Продолжить</button>
+          </div>
+          <div class="card__meta">
+            <div>
+              <h3>Акцентная</h3>
+              <p>Главное действие. Свет следует за курсором, на нажатие отвечает пружина.</p>
+            </div>
+            <code>.btn--accent</code>
+          </div>
+        </article>
+
+        <article class="card reveal" style="--d:.07s">
+          <div class="card__stage card__stage--photo">
+            <div class="wallpaper wallpaper--alt" aria-hidden="true"></div>
+            <button class="btn btn--glass" type="button">Продолжить</button>
+          </div>
+          <div class="card__meta">
+            <div>
+              <h3>Белая с блюром</h3>
+              <p>Стекло размывает всё, что под ним: фото, видео, обои.</p>
+            </div>
+            <code>.btn--glass</code>
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <div class="card__stage card__stage--plain">
+            <button class="btn btn--accent btn--icon js-toggle" type="button" data-grow="14" data-drag="7" aria-pressed="false" aria-label="Нравится">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5 4.9 13.6a4.6 4.6 0 0 1 0-6.6 4.8 4.8 0 0 1 6.7 0l.4.4.4-.4a4.8 4.8 0 0 1 6.7 0 4.6 4.6 0 0 1 0 6.6L12 20.5Z"/></svg>
+            </button>
+            <button class="btn btn--accent btn--icon" type="button" data-grow="14" data-drag="7" aria-label="Добавить">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+            <button class="btn btn--accent btn--icon" type="button" data-grow="14" data-drag="7" aria-label="Далее">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+          <div class="card__meta">
+            <div>
+              <h3>Акцентная для иконок</h3>
+              <p>Та же физика в круглой форме 50 × 50. Сердечко можно нажать.</p>
+            </div>
+            <code>.btn--accent.btn--icon</code>
+          </div>
+        </article>
+
+        <article class="card reveal" style="--d:.07s">
+          <div class="card__stage card__stage--photo">
+            <div class="wallpaper" aria-hidden="true"></div>
+            <button class="btn btn--glass btn--icon js-toggle" type="button" data-grow="14" data-drag="7" aria-pressed="false" aria-label="Нравится">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5 4.9 13.6a4.6 4.6 0 0 1 0-6.6 4.8 4.8 0 0 1 6.7 0l.4.4.4-.4a4.8 4.8 0 0 1 6.7 0 4.6 4.6 0 0 1 0 6.6L12 20.5Z"/></svg>
+            </button>
+            <button class="btn btn--glass btn--icon" type="button" data-grow="14" data-drag="7" aria-label="Поделиться">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M6 11.5V20h12v-8.5"/></svg>
+            </button>
+            <button class="btn btn--glass btn--icon js-toggle" type="button" data-grow="14" data-drag="7" aria-pressed="false" aria-label="В закладки">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 4.5h11v15L12 15.5l-5.5 4v-15Z"/></svg>
+            </button>
+            <button class="btn btn--glass btn--icon" type="button" data-grow="14" data-drag="7" aria-label="Ещё">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg>
+            </button>
+          </div>
+          <div class="card__meta">
+            <div>
+              <h3>Белая с блюром для иконок</h3>
+              <p>Иконки поверх фото: подложка размывает фон и держит контраст.</p>
+            </div>
+            <code>.btn--glass.btn--icon</code>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ПОИСК -->
+    <section class="section" id="search">
+      <div class="section__head reveal">
+        <p class="section__num">02 — Поиск</p>
+        <h2>Три вида поиска.</h2>
+        <p>Кнопка-иконка, которая раскрывается по нажатию, маленький бабл как раньше и всегда открытое поле. Все три ищут по одной галерее ниже — попробуйте любой.</p>
+      </div>
+
+      <div class="searches reveal">
+
+        <article class="search-row">
+          <div class="search-row__info">
+            <h3>Раскрывающаяся кнопка</h3>
+            <p>Свёрнут — круглая иконка 54 px. Нажали — пружина растягивает её в поле ввода.</p>
+            <code>.search--fab</code>
+          </div>
+          <div class="search-row__stage">
+            <form class="search search--fab" role="search" data-mode="fab" novalidate>
+              <svg class="search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+              <input class="search__input" type="search" name="q" placeholder="Поиск" aria-label="Поиск: раскрывающаяся кнопка" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+              <button class="search__clear" type="button" aria-label="Очистить" tabindex="-1">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+              </button>
+            </form>
+          </div>
+        </article>
+
+        <article class="search-row">
+          <div class="search-row__info">
+            <h3>Маленький бабл</h3>
+            <p>Белая пилюля 280 px с подсказкой Ctrl K. Раскрывается по фокусу до 560 px.</p>
+            <code>.search--bubble</code>
+          </div>
+          <div class="search-row__stage">
+            <form class="search search--bubble" role="search" data-mode="bubble" novalidate>
+              <svg class="search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+              <input class="search__input" type="search" name="q" placeholder="Поиск" aria-label="Поиск по галерее" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+              <button class="search__clear" type="button" aria-label="Очистить" tabindex="-1">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+              </button>
+              <kbd class="search__kbd" aria-hidden="true">Ctrl K</kbd>
+            </form>
+          </div>
+        </article>
+
+        <article class="search-row">
+          <div class="search-row__info">
+            <h3>Уже раскрытый поиск</h3>
+            <p>Всегда открытое поле на всю ширину колонки — для страниц, где поиск главный.</p>
+            <code>.search--open</code>
+          </div>
+          <div class="search-row__stage">
+            <form class="search search--open" role="search" data-mode="open" novalidate>
+              <svg class="search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+              <input class="search__input" type="search" name="q" placeholder="Например, «музыка»" aria-label="Поиск по галерее" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+              <button class="search__clear" type="button" aria-label="Очистить" tabindex="-1">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+              </button>
+            </form>
+          </div>
+        </article>
+
+      </div>
+
+      <div id="gallery">
+        <div class="results__bar reveal">
+          <span class="results__count">Всего: 8</span>
+          <span>Попробуйте: музыка, погода, карты</span>
+        </div>
+
+        <div class="results">
+          <article class="result" data-tags="аврора aurora природа сияние небо север">
+            <div class="result__art" style="--g1:#2f74e6;--g2:#8b5cf6">А</div>
+            <h3 class="result__name">Аврора</h3>
+            <p class="result__tag">Природа · северное сияние</p>
+          </article>
+          <article class="result" data-tags="фокус focus таймер продуктивность концентрация">
+            <div class="result__art" style="--g1:#ff7a59;--g2:#ff3d81">Ф</div>
+            <h3 class="result__name">Фокус</h3>
+            <p class="result__tag">Продуктивность · таймер</p>
+          </article>
+          <article class="result" data-tags="заметки notes текст идеи записи">
+            <div class="result__art" style="--g1:#f7b733;--g2:#fc4a1a">З</div>
+            <h3 class="result__name">Заметки</h3>
+            <p class="result__tag">Текст · идеи</p>
+          </article>
+          <article class="result" data-tags="музыка music звук плейлист песни">
+            <div class="result__art" style="--g1:#ff4d8d;--g2:#8b5cf6">М</div>
+            <h3 class="result__name">Музыка</h3>
+            <p class="result__tag">Звук · плейлисты</p>
+          </article>
+          <article class="result" data-tags="погода weather прогноз дождь солнце">
+            <div class="result__art" style="--g1:#22a7f0;--g2:#22d3ee">П</div>
+            <h3 class="result__name">Погода</h3>
+            <p class="result__tag">Прогноз · город</p>
+          </article>
+          <article class="result" data-tags="календарь calendar планы встречи события">
+            <div class="result__art" style="--g1:#e5484d;--g2:#ff8a5c">К</div>
+            <h3 class="result__name">Календарь</h3>
+            <p class="result__tag">Планы · встречи</p>
+          </article>
+          <article class="result" data-tags="карты maps навигация маршрут город">
+            <div class="result__art" style="--g1:#16a34a;--g2:#34d399">К</div>
+            <h3 class="result__name">Карты</h3>
+            <p class="result__tag">Навигация · маршруты</p>
+          </article>
+          <article class="result" data-tags="фото photos снимки воспоминания галерея">
+            <div class="result__art" style="--g1:#6366f1;--g2:#ec4899">Ф</div>
+            <h3 class="result__name">Фото</h3>
+            <p class="result__tag">Снимки · воспоминания</p>
+          </article>
+        </div>
+
+        <div class="results__empty" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5M8.5 11h5"/></svg>
+          <p>Ничего не нашлось</p>
+          <span>Попробуйте «музыка», «погода» или «карты».</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ТАБЫ -->
+    <section class="section" id="tabs">
+      <div class="section__head reveal">
+        <p class="section__num">03 — Табы</p>
+        <h2>Табы, которые скользят.</h2>
+        <p>В полёте бегунок сжимается, у цели пружина даёт упругий отскок, а под новой вкладкой он снова собирается в пилюлю. За край трека бегунок не выходит — отскок упирается в границу.</p>
+      </div>
+
+      <div class="tabs-stack">
+
+        <article class="tabs-card reveal">
+          <div class="tabs-row">
+            <div class="tabs tabs--light" data-tabs role="tablist" aria-label="Разделы продукта">
+              <span class="tabs__thumb" aria-hidden="true"></span>
+              <button class="tabs__tab is-active" type="button" role="tab" id="tab-overview" aria-controls="panel-overview" aria-selected="true">Обзор</button>
+              <button class="tabs__tab" type="button" role="tab" id="tab-features" aria-controls="panel-features" aria-selected="false" tabindex="-1">Возможности</button>
+              <button class="tabs__tab" type="button" role="tab" id="tab-price" aria-controls="panel-price" aria-selected="false" tabindex="-1">Цены</button>
+            </div>
+          </div>
+
+          <div class="tabs-panels">
+            <section class="tab-panel is-active" role="tabpanel" id="panel-overview" aria-labelledby="tab-overview">
+              <div class="panel panel--split">
+                <div>
+                  <p class="panel__eyebrow">Обзор</p>
+                  <h3>Один экран, на котором всё важное.</h3>
+                  <p class="panel__lead">Спокойная типографика, много воздуха и пружины вместо резких переключений. Табы меняют разделы так же мягко, как кнопки отвечают на нажатие.</p>
+                </div>
+                <div class="panel__art" style="--g1:#2f74e6;--g2:#8b5cf6" aria-hidden="true">A</div>
+              </div>
+            </section>
+
+            <section class="tab-panel" role="tabpanel" id="panel-features" aria-labelledby="tab-features" aria-hidden="true" inert>
+              <p class="panel__eyebrow">Возможности</p>
+              <h3>Три вещи, которые замечаешь сразу.</h3>
+              <ul class="panel-list">
+                <li>
+                  <span class="panel-list__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+                  <div>
+                    <strong>Пружины вместо таймеров</strong>
+                    <p>Любое движение — отклик на действие, а не просто анимация.</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="panel-list__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+                  <div>
+                    <strong>Стекло и блюр</strong>
+                    <p>Белая подложка размывает фон и держит контраст над фото.</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="panel-list__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+                  <div>
+                    <strong>Клавиатура и доступность</strong>
+                    <p>Стрелки, Home и End переключают вкладки без мыши.</p>
+                  </div>
+                </li>
+              </ul>
+            </section>
+
+            <section class="tab-panel" role="tabpanel" id="panel-price" aria-labelledby="tab-price" aria-hidden="true" inert>
+              <div class="panel panel--price">
+                <div>
+                  <p class="panel__eyebrow">Цены</p>
+                  <h3>Одна цена. Без звёздочек.</h3>
+                  <p class="panel__lead">Один платёж за все компоненты и будущие обновления.</p>
+                </div>
+                <div class="panel__price">
+                  <span class="panel__amount">4 990 ₽</span>
+                  <span class="panel__note">разовый платёж</span>
+                  <button class="btn btn--accent" type="button" data-grow="16">Купить</button>
+                </div>
+              </div>
+            </section>
+          </div>
+        </article>
+
+        <article class="tabs-card tabs-card--photo reveal">
+          <div class="wallpaper wallpaper--alt" aria-hidden="true"></div>
+          <div class="tabs-card__inner">
+            <div class="tabs tabs--glass" data-tabs role="tablist" aria-label="Форматы">
+              <span class="tabs__thumb" aria-hidden="true"></span>
+              <button class="tabs__tab is-active" type="button" role="tab" id="fmt-tab-photo" aria-controls="fmt-panel-photo" aria-selected="true">Фото</button>
+              <button class="tabs__tab" type="button" role="tab" id="fmt-tab-video" aria-controls="fmt-panel-video" aria-selected="false" tabindex="-1">Видео</button>
+              <button class="tabs__tab" type="button" role="tab" id="fmt-tab-audio" aria-controls="fmt-panel-audio" aria-selected="false" tabindex="-1">Аудио</button>
+            </div>
+
+            <div class="tabs-panels">
+              <section class="tab-panel is-active" role="tabpanel" id="fmt-panel-photo" aria-labelledby="fmt-tab-photo">
+                <h3>Живые обои</h3>
+                <p>Стеклянные табы поверх фото: подложка размывает фон, а белый бегунок едет на пружине.</p>
+              </section>
+              <section class="tab-panel" role="tabpanel" id="fmt-panel-video" aria-labelledby="fmt-tab-video" aria-hidden="true" inert>
+                <h3>Кинематографично</h3>
+                <p>Видео на фоне не мешает читать текст — под табами и панелью мягкая тёмная вуаль.</p>
+              </section>
+              <section class="tab-panel" role="tabpanel" id="fmt-panel-audio" aria-labelledby="fmt-tab-audio" aria-hidden="true" inert>
+                <h3>Тихий звук</h3>
+                <p>Тот же приём работает и для аудио: вкладка переключается, контент проявляется без рывка.</p>
+              </section>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="footer__inner">
+        <span>Aster — тестовая страница</span>
+        <span>Кнопки: button.html · Поиск и табы: свои</span>
+      </div>
+    </footer>
+
+  </main>
+
+  <script src="jscode/spring.js"></script>
+  <script src="jscode/buttons.js"></script>
+  <script src="jscode/search.js"></script>
+  <script src="jscode/tabs.js"></script>
+  <script src="jscode/ui.js"></script>
+</body>
+</html>
